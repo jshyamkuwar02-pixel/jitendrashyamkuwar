@@ -1,0 +1,126 @@
+/* --- Hero Section Styling --- */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh; /* Full screen visible height */
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px #000;
+}
+
+.gold-text {
+    color: #FFD700;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Typing Text Styling */
+.typing-container {
+    font-size: 2rem;
+    color: #ddd;
+    margin-bottom: 20px;
+    height: 40px; /* Fixed height to prevent jumping */
+}
+
+.type-text {
+    color: #FFD700;
+    border-right: 2px solid #FFD700; /* Cursor */
+    padding-right: 5px;
+    animation: blinkCursor 0.7s infinite;
+}
+
+@keyframes blinkCursor {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: #FFD700; }
+}
+
+/* --- Buttons --- */
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #FFD700;
+    color: black;
+    border: 2px solid #FFD700;
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: #FFD700;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover {
+    background-color: white;
+    color: black;
+}
+
+/* --- Services Grid on Home --- */
+.home-services {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #FFD700;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #FFD700;
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.service-card h3 {
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2rem; }
+    .typing-container { font-size: 1.5rem; }
+    .hero-buttons { flex-direction: column; gap: 10px; }
+}

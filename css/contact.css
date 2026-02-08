@@ -1,0 +1,118 @@
+/* =========================================
+   CONTACT PAGE STYLING
+   ========================================= */
+
+.contact-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 120px 20px 80px 20px;
+}
+
+.contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(0, 0, 0, 0.85); /* Darker Glass */
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+}
+
+/* --- Left Side: Info --- */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    padding: 40px;
+    background: rgba(255, 215, 0, 0.05);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+.section-desc { color: #ddd; margin-bottom: 30px; line-height: 1.6; }
+
+.info-item { display: flex; align-items: center; margin-bottom: 25px; }
+.info-item .icon { font-size: 1.5rem; color: #FFD700; margin-right: 15px; width: 30px; text-align: center; }
+.info-item .details h4 { color: #fff; margin-bottom: 5px; }
+.info-item .details p { color: #aaa; font-size: 0.9rem; }
+
+/* --- SOCIAL ICONS STYLING (ADDED) --- */
+.social-icons {
+    margin-top: 40px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid #FFD700;
+    color: #FFD700;
+    border-radius: 50%;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 1.1rem;
+}
+
+.social-icons a:hover {
+    background: #FFD700;
+    color: black;
+    box-shadow: 0 0 10px #FFD700;
+    transform: translateY(-3px);
+}
+
+/* --- Right Side: Form --- */
+.contact-form { flex: 1.5; min-width: 300px; padding: 40px; }
+
+.form-title {
+    color: #fff; font-size: 1.8rem; margin-bottom: 30px;
+    border-left: 4px solid #FFD700; padding-left: 15px;
+}
+
+.input-box { position: relative; margin-bottom: 30px; }
+
+.input-box input, .input-box textarea {
+    width: 100%; padding: 10px 0; font-size: 1rem; color: #fff;
+    background: transparent; border: none; border-bottom: 1px solid #555;
+    outline: none; transition: 0.3s;
+}
+
+.input-box textarea { height: 80px; resize: none; }
+
+.input-box label {
+    position: absolute; top: 0; left: 0; padding: 10px 0;
+    font-size: 1rem; color: #777; pointer-events: none; transition: 0.3s;
+}
+
+.input-box input:focus ~ label, .input-box input:valid ~ label,
+.input-box textarea:focus ~ label, .input-box textarea:valid ~ label {
+    top: -20px; color: #FFD700; font-size: 0.8rem;
+}
+
+.input-box input:focus, .input-box textarea:focus { border-bottom: 1px solid #FFD700; }
+
+.btn-submit {
+    padding: 12px 30px; background: #FFD700; border: none;
+    color: #000; font-size: 1rem; font-weight: bold;
+    border-radius: 5px; cursor: pointer; transition: 0.3s; width: 100%;
+}
+
+.btn-submit:hover { background: #d4b000; box-shadow: 0 0 15px rgba(255, 215, 0, 0.4); }
+
+@media (max-width: 768px) {
+    .contact-container { flex-direction: column; }
+    .contact-info { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+}

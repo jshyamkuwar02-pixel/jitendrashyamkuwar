@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.Shyamkuwar</title>
+    <link id="dynamic-favicon" rel="icon" href="img/logo.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="../css/style.css">
+	<link rel="stylesheet" href="../css/gallery.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<script src="../js/script.js" defer></script>
+	<script src="../js/gallery.js" defer></script>
+</head>
+<body>
+
+    <div class="background-center-container">
+        <div class="center-logo-box">
+            <img src="../img/logo.jpg" alt="Background Logo">
+        </div>
+    </div>
+
+    <div id="live-timer-container">
+        <span id="live-time">00:00:00</span>
+        <span id="live-date">Day/DD/MMMM/YYYY</span>
+    </div>
+
+    <nav class="navbar">
+    <div class="nav-content">
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <a href="index.html" class="brand-section">
+            <div class="nav-logo-box">
+                <img src="../img/logo.jpg" alt="Logo">
+            </div>
+            <span class="company-name">J.Shyamkuwar</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="../index.html" class="active">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="snake-border-bottom">
+        <div class="snake-line line-1"></div>
+        <div class="snake-line line-2"></div>
+        <div class="snake-line line-3"></div>
+    </div>
+</nav>
+
+    <main>
+        <section class="gallery-section">
+            <h1 class="page-title">My Portfolio</h1>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Websites</button>
+                <button class="filter-btn" data-filter="video">Video Editing</button>
+                <button class="filter-btn" data-filter="travel">Travels</button>
+            </div>
+
+            <div class="gallery-container">
+                
+                <div class="gallery-item web">
+                    <img src="../img/web1.jpg" alt="Website Project" onerror="this.src='https://via.placeholder.com/400x300/000000/FFD700?text=Web+Project'">
+                    <div class="overlay"><h4>E-Commerce Site</h4></div>
+                </div>
+
+                <div class="gallery-item travel">
+                    <img src="../img/manali.jpg" alt="Travel Photo" onerror="this.src='https://via.placeholder.com/400x300/000000/FFD700?text=Travel+Trip'">
+                    <div class="overlay"><h4>Manali Trip</h4></div>
+                </div>
+
+                <div class="gallery-item video">
+                    <img src="../img/reels.jpg" alt="Video Edit" onerror="this.src='https://via.placeholder.com/400x300/000000/FFD700?text=Video+Edit'">
+                    <div class="overlay"><h4>Reels Editing</h4></div>
+                </div>
+
+                <div class="gallery-item web">
+                    <img src="../img/portfolio.jpg" alt="Website Project" onerror="this.src='https://via.placeholder.com/400x300/000000/FFD700?text=Portfolio+Site'">
+                    <div class="overlay"><h4>Portfolio Site</h4></div>
+                </div>
+
+                <div class="gallery-item travel">
+                    <img src="../img/goa.jpg" alt="Travel Photo" onerror="this.src='https://via.placeholder.com/400x300/000000/FFD700?text=Goa+Trip'">
+                    <div class="overlay"><h4>Goa Tour</h4></div>
+                </div>
+
+                <div class="gallery-item video">
+                    <img src="../img/youtube.jpg" alt="Video Edit" onerror="this.src='https://via.placeholder.com/400x300/000000/FFD700?text=YouTube+Vlog'">
+                    <div class="overlay"><h4>YouTube Vlog</h4></div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="lightbox">
+            <span class="close-lightbox">&times;</span>
+            <img src="" alt="Full Image" class="lightbox-img">
+        </div>
+    </main>
+    
+
+    <footer class="fixed-footer">
+        <div class="snake-border-top">
+            <div class="snake-line-reverse line-1"></div>
+            <div class="snake-line-reverse line-2"></div>
+            <div class="snake-line-reverse line-3"></div>
+        </div>
+        
+        <div class="footer-content">
+            <p>&copy; 2026 J.Shyamkuwar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    
+</body>
+</html>

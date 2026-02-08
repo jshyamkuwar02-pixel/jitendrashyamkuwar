@@ -1,0 +1,395 @@
+/* =========================================
+   1. IMPORTS & GLOBAL RESET
+   ========================================= */
+/* Import Google Font for 'Heartbeat' Text */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================
+   2. BODY BACKGROUND (RGB & NO SCROLL)
+   ========================================= */
+body {
+    /* Medium Dark RGB Gradient Animation */
+    background: linear-gradient(-45deg, #1f0000, #1f1f00, #001f05, #00182b, #1f001f);
+    background-size: 400% 400%;
+    animation: rgbBackground 15s ease infinite;
+    color: white;
+    
+    /* CRITICAL: Hide Body Scrollbar so only Main scrolls */
+    height: 100vh;
+    overflow: hidden; 
+}
+
+@keyframes rgbBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================================
+   3. BACKGROUND FIXED ELEMENTS (Logo & Time)
+   ========================================= */
+/* Center Background Logo with Snake Ring */
+.background-center-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: -1; 
+    opacity: 0.3; 
+    pointer-events: none; /* Click through */
+}
+
+.center-logo-box {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    padding: 10px;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Snake Animation around Center Logo */
+.center-logo-box::before {
+    content: '';
+    position: absolute;
+    width: 104%;
+    height: 104%;
+    border-radius: 50%;
+    background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
+    animation: rotateSnake 4s linear infinite;
+    z-index: -1;
+}
+
+.center-logo-box img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@keyframes rotateSnake {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Live Time Display (Above Footer) */
+#live-timer-container {
+    position: fixed;
+    bottom: 70px; 
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 0 0 5px black;
+}
+
+/* =========================================
+   4. NAVIGATION BAR (Fixed Top)
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px; /* Fixed Height */
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    height: 100%;
+    width: 100%;
+}
+
+/* Logo & Brand Name */
+.brand-section {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    z-index: 1002;
+}
+
+.nav-logo-box {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+}
+
+/* Snake around Nav Logo */
+.nav-logo-box::before {
+    content: '';
+    position: absolute;
+    width: 115%;
+    height: 115%;
+    border-radius: 50%;
+    background: conic-gradient(#FFD700, #FFFFFF, #FFD700);
+    animation: rotateSnake 2s linear infinite;
+}
+
+.nav-logo-box img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+/* Heartbeat Text */
+.company-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: white;
+    font-weight: bold;
+    animation: heartbeat 1.0s infinite;
+    transition: 0.2s;
+}
+
+.brand-section:hover .company-name {
+    color: #FFD700;
+    text-shadow: 0 0 15px #FFD700;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Desktop Menu Links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: #FFD700;
+}
+
+.nav-links a.active {
+    color: #FFD700;
+    border-bottom: 2px solid #FFD700;
+}
+
+/* Snake Border Bottom (Left to Right) */
+.snake-border-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 6px;
+    width: 100%;
+    background: #000;
+    overflow: hidden;
+}
+
+.snake-line {
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, red, yellow, lime, transparent);
+    animation: moveRight 3s linear infinite;
+}
+.line-1 { top: 0; animation-delay: 0s; }
+.line-2 { top: 2px; animation-delay: 0.5s; }
+.line-3 { top: 4px; animation-delay: 1s; }
+
+@keyframes moveRight {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* =========================================
+   5. HAMBURGER MENU (Mobile)
+   ========================================= */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 1100;
+}
+
+.hamburger .bar {
+    width: 30px;
+    height: 3px;
+    background-color: #FFD700;
+    border-radius: 5px;
+    transition: 0.4s;
+}
+
+/* =========================================
+   6. MAIN CONTENT (FIXED & SCROLLABLE)
+   ========================================= */
+main {
+    position: fixed;
+    top: 80px;      /* Matches Nav Height */
+    bottom: 50px;   /* Matches Footer Height */
+    left: 0;
+    width: 100%;
+    
+    /* Scroll Logic */
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 20px;
+    
+    /* Optional: Slight dark overlay for text readability */
+    background-color: rgba(0, 0, 0, 0.2); 
+}
+
+/* Custom Gold Scrollbar for Main */
+main::-webkit-scrollbar {
+    width: 10px;
+}
+main::-webkit-scrollbar-track {
+    background: #111;
+}
+main::-webkit-scrollbar-thumb {
+    background: #FFD700;
+    border-radius: 5px;
+    border: 2px solid #000;
+}
+main::-webkit-scrollbar-thumb:hover {
+    background: #e6c200;
+}
+
+/* =========================================
+   7. FOOTER (Fixed Bottom)
+   ========================================= */
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50px; /* Fixed Height */
+    background-color: #000;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer-content {
+    color: #888;
+    font-size: 14px;
+}
+
+/* Snake Border Top (Right to Left) */
+.snake-border-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 6px;
+    width: 100%;
+    background: #000;
+    overflow: hidden;
+}
+
+.snake-line-reverse {
+    position: absolute;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, cyan, magenta, yellow, transparent);
+    animation: moveLeft 3s linear infinite;
+}
+.snake-line-reverse.line-1 { top: 0; animation-delay: 0s; }
+.snake-line-reverse.line-2 { top: 2px; animation-delay: 0.5s; }
+.snake-line-reverse.line-3 { top: 4px; animation-delay: 1s; }
+
+@keyframes moveLeft {
+    0% { left: 100%; }
+    100% { left: -100%; }
+}
+
+/* =========================================
+   8. RESPONSIVE DESIGN (Mobile)
+   ========================================= */
+@media (max-width: 768px) {
+    
+    .hamburger {
+        display: flex;
+    }
+
+    /* Brand Name Smaller on Mobile */
+    .company-name {
+        font-size: 20px;
+    }
+
+    /* Slide Menu Logic */
+    .nav-links {
+        position: fixed;
+        top: 0;
+        left: -100%; /* Hidden Left */
+        width: 75%;
+        height: 100vh;
+        background-color: #000;
+        border-right: 2px solid #FFD700;
+        
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s ease-in-out;
+        z-index: 1001; /* Behind Hamburger */
+    }
+
+    .nav-links.active {
+        left: 0; /* Slide In */
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+    
+    .nav-links a {
+        font-size: 22px;
+    }
+
+    /* Hamburger Animation to 'X' */
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+        background-color: white;
+    }
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+        background-color: white;
+    }
+}
+
+
+
+

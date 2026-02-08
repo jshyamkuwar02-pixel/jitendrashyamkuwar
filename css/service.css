@@ -1,0 +1,130 @@
+/* Service Section */
+.service-section {
+    padding: 120px 20px 80px 20px;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #FFD700;
+    margin-bottom: 30px;
+}
+
+/* Grid for 4 Boxes */
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Card Styling */
+.service-card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    border-radius: 15px;
+    padding: 30px 20px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #FFD700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.icon-box {
+    font-size: 3rem;
+    color: #FFD700;
+    margin-bottom: 15px;
+}
+
+.service-card h2 { color: #fff; margin-bottom: 10px; }
+.service-card p { color: #aaa; font-size: 0.9rem; margin-bottom: 20px; }
+
+.service-btn {
+    padding: 8px 20px;
+    border: 1px solid #FFD700;
+    background: transparent;
+    color: #FFD700;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* ================= MODAL STYLING (The Popup) ================= */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000; /* Sabse upar */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #111;
+    border: 2px solid #FFD700;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    animation: popup 0.3s ease-out;
+}
+
+@keyframes popup {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 30px;
+    color: #fff;
+    cursor: pointer;
+}
+.close-modal:hover { color: red; }
+
+.modal-content h3 { color: #FFD700; margin-bottom: 20px; }
+
+.modal-body input, .modal-body select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+}
+
+.modal-btn {
+    width: 100%;
+    padding: 10px;
+    background: #FFD700;
+    color: black;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.modal-btn:hover { background: #d4b000; }
+
+/* Result Area */
+.api-result {
+    margin-top: 15px;
+    color: #0f0; /* Green text */
+    font-size: 0.9rem;
+    min-height: 20px;
+}

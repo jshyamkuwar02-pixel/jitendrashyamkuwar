@@ -1,0 +1,152 @@
+/* =========================================
+   GALLERY PAGE STYLING
+   ========================================= */
+
+.gallery-section {
+    padding: 120px 20px 80px 20px;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+    color: #FFD700;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px black;
+}
+
+/* --- Filter Buttons --- */
+.filter-buttons {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 25px;
+    background: transparent;
+    border: 2px solid #FFD700;
+    color: #FFD700;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #FFD700;
+    color: black;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+/* --- Gallery Grid --- */
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    height: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover {
+    border-color: #FFD700;
+    transform: translateY(-5px);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Hover Overlay Text */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    transform: translateY(100%); /* Chhupa hua */
+    transition: 0.3s;
+}
+
+.gallery-item:hover .overlay {
+    transform: translateY(0); /* Dikhayi dega */
+}
+
+.overlay h4 {
+    color: #FFD700;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Animation for Filtering */
+.gallery-item.hide {
+    display: none;
+}
+.gallery-item.show {
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Lightbox (Full Screen Image) --- */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 1000;
+    display: none; /* JS se open hoga */
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.lightbox-img {
+    max-width: 90%;
+    max-height: 90%;
+    border: 4px solid #FFD700;
+    border-radius: 5px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+}
+
+.close-lightbox {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.close-lightbox:hover {
+    color: #FFD700;
+}

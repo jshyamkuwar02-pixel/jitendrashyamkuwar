@@ -1,0 +1,200 @@
+/* =========================================
+   ABOUT PAGE - PREMIUM ENGLISH DESIGN
+   ========================================= */
+
+/* 1. Main Layout */
+.about-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 120px 20px 80px 20px; /* Space for Navbar & Footer */
+    width: 100%;
+}
+
+/* 2. Glass Card Container */
+.about-glass-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    
+    width: 100%;
+    max-width: 1100px;
+    
+    /* The Glass Effect */
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 3. Left Side: Image & Animation */
+.image-section {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Photo */
+.profile-img {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    border: 4px solid #111;
+}
+
+.profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* The Rotating Gold Ring */
+.rotating-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #FFD700;
+    border-bottom-color: #FFD700;
+    animation: spinRing 4s linear infinite;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+}
+
+@keyframes spinRing {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 4. Right Side: Text Content */
+.text-section {
+    flex: 1;
+    min-width: 300px;
+    color: white;
+}
+
+.sub-heading {
+    color: #aaa;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.main-heading {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    color: #FFD700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+}
+
+.role-text {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.role-text .gold {
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #ddd;
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+/* 5. Stats Row */
+.stats-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box .num {
+    display: block;
+    font-size: 1.8rem;
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.stat-box .label {
+    font-size: 0.9rem;
+    color: #aaa;
+    text-transform: uppercase;
+}
+
+/* 6. Button */
+.btn-gold {
+    display: inline-block;
+    padding: 12px 35px;
+    background: transparent;
+    border: 2px solid #FFD700;
+    color: #FFD700;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.btn-gold:hover {
+    background: #FFD700;
+    color: black;
+    box-shadow: 0 0 15px #FFD700;
+}
+
+/* 7. Mobile Responsive */
+@media (max-width: 768px) {
+    .about-glass-card {
+        flex-direction: column;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .stats-row {
+        justify-content: center;
+    }
+
+    .main-heading {
+        font-size: 2.8rem;
+    }
+
+    .image-section {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .profile-img {
+        width: 170px;
+        height: 170px;
+    }
+}

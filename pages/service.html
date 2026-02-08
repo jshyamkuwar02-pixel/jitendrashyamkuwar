@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.Shyamkuwar</title>
+    <link id="dynamic-favicon" rel="icon" href="img/logo.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="../css/style.css">
+	<link rel="stylesheet" href="../css/service.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+	<script src="../js/script.js" defer></script>
+	<script src="../js/service.js" defer></script>
+</head>
+<body>
+
+    <div class="background-center-container">
+        <div class="center-logo-box">
+            <img src="../img/logo.jpg" alt="Background Logo">
+        </div>
+    </div>
+
+    <div id="live-timer-container">
+        <span id="live-time">00:00:00</span>
+        <span id="live-date">Day/DD/MMMM/YYYY</span>
+    </div>
+
+    <nav class="navbar">
+    <div class="nav-content">
+        <div class="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <a href="index.html" class="brand-section">
+            <div class="nav-logo-box">
+                <img src="../img/logo.jpg" alt="Logo">
+            </div>
+            <span class="company-name">J.Shyamkuwar</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="../index.html" class="active">Home</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <div class="snake-border-bottom">
+        <div class="snake-line line-1"></div>
+        <div class="snake-line line-2"></div>
+        <div class="snake-line line-3"></div>
+    </div>
+</nav>
+
+    <main>
+        <section class="service-section">
+            <h1 class="page-title">Digital Booking Services</h1>
+            
+            <div class="service-container">
+                
+                <div class="service-card" onclick="openModal('rail')">
+                    <div class="icon-box"><i class="fas fa-train"></i></div>
+                    <h2>Rail Inquiry</h2>
+                    <p>Check PNR Status & Train Live Status instantly.</p>
+                    <button class="service-btn">Check Now</button>
+                </div>
+
+                <div class="service-card" onclick="openModal('bus')">
+                    <div class="icon-box"><i class="fas fa-bus-alt"></i></div>
+                    <h2>Bus Ticket</h2>
+                    <p>Book luxury buses (AC/Sleeper) across India.</p>
+                    <button class="service-btn">Book Now</button>
+                </div>
+
+                <div class="service-card" onclick="openModal('movie')">
+                    <div class="icon-box"><i class="fas fa-film"></i></div>
+                    <h2>Movie Ticket</h2>
+                    <p>Book latest Bollywood & Hollywood movie shows.</p>
+                    <button class="service-btn">Book Now</button>
+                </div>
+
+                <div class="service-card" onclick="openModal('flight')">
+                    <div class="icon-box"><i class="fas fa-plane"></i></div>
+                    <h2>Flight Ticket</h2>
+                    <p>Get cheapest air tickets for domestic flights.</p>
+                    <button class="service-btn">Search Flights</button>
+                </div>
+
+            </div>
+        </section>
+
+        <div id="modal-rail" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('rail')">&times;</span>
+                <h3><i class="fas fa-train"></i> Rail Inquiry</h3>
+                <div class="modal-body">
+                    <input type="text" placeholder="Enter PNR Number (10 digits)" id="pnr-input">
+                    <button class="modal-btn" onclick="fakeApiSearch('rail-result', 'Checking IRCTC Server...')">Get Status</button>
+                    <div class="api-result" id="rail-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-bus" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('bus')">&times;</span>
+                <h3><i class="fas fa-bus"></i> Search Bus</h3>
+                <div class="modal-body">
+                    <input type="text" placeholder="From (City)">
+                    <input type="text" placeholder="To (City)">
+                    <input type="date">
+                    <button class="modal-btn" onclick="fakeApiSearch('bus-result', 'Searching Buses...')">Find Buses</button>
+                    <div class="api-result" id="bus-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-movie" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('movie')">&times;</span>
+                <h3><i class="fas fa-film"></i> Movie Tickets</h3>
+                <div class="modal-body">
+                    <select>
+                        <option>Select City</option>
+                        <option>Nagpur</option>
+                        <option>Mumbai</option>
+                        <option>Pune</option>
+                    </select>
+                    <select>
+                        <option>Select Movie</option>
+                        <option>Pushpa 2</option>
+                        <option>Singham Again</option>
+                        <option>Stree 2</option>
+                    </select>
+                    <button class="modal-btn" onclick="fakeApiSearch('movie-result', 'Checking Seats...')">Show Times</button>
+                    <div class="api-result" id="movie-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="modal-flight" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal('flight')">&times;</span>
+                <h3><i class="fas fa-plane"></i> Flight Search</h3>
+                <div class="modal-body">
+                    <input type="text" placeholder="From">
+                    <input type="text" placeholder="To">
+                    <button class="modal-btn" onclick="fakeApiSearch('flight-result', 'Fetching Flights...')">Search</button>
+                    <div class="api-result" id="flight-result"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+
+    <footer class="fixed-footer">
+        <div class="snake-border-top">
+            <div class="snake-line-reverse line-1"></div>
+            <div class="snake-line-reverse line-2"></div>
+            <div class="snake-line-reverse line-3"></div>
+        </div>
+        
+        <div class="footer-content">
+            <p>&copy; 2026 J.Shyamkuwar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    
+</body>
+</html>
